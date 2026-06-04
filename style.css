@@ -1,0 +1,293 @@
+/* --- CSS Custom Properties (Variables) --- */
+:root {
+  /* Colors */
+  --moderate-blue: hsl(238, 40%, 52%);
+  --soft-red: hsl(358, 79%, 66%);
+  --light-grayish-blue: hsl(239, 57%, 85%);
+  --pale-red: hsl(357, 100%, 86%);
+  --dark-blue: hsl(212, 24%, 26%);
+  --grayish-blue: hsl(211, 10%, 45%);
+  --light-gray: hsl(223, 19%, 93%);
+  --very-light-gray: hsl(228, 33%, 97%);
+  --white: hsl(0, 0%, 100%);
+  
+  /* Typography */
+  --font-body: 'Rubik', sans-serif;
+}
+
+/* --- Base Resets --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--very-light-gray);
+  color: var(--grayish-blue);
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* --- Container --- */
+.comments-container {
+  width: 100%;
+  max-width: 730px; /* Desktop standard width */
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* --- Comment Card Standard (Desktop Layout) --- */
+.comment-card {
+  background-color: var(--white);
+  padding: 1.5rem;
+  border-radius: 8px;
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+/* Thread Nesting Structure */
+.comment-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.replies-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-left: 2.75rem;
+  border-left: 2px solid var(--light-gray);
+}
+
+/* Score Controls (Desktop: Vertical) */
+.score-control {
+  background-color: var(--very-light-gray);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.5rem;
+  border-radius: 8px;
+  min-width: 40px;
+}
+
+.score-btn {
+  background: none;
+  border: none;
+  color: var(--light-grayish-blue);
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: color 0.2s ease;
+}
+
+.score-btn:hover {
+  color: var(--moderate-blue);
+}
+
+.score-number {
+  color: var(--moderate-blue);
+  font-weight: 500;
+}
+
+/* Inner Comment Layout */
+.comment-content {
+  flex-grow: 1;
+}
+
+.comment-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.username {
+  color: var(--dark-blue);
+  font-weight: 500;
+}
+
+.created-at {
+  color: var(--grayish-blue);
+}
+
+.badge-you {
+  background-color: var(--moderate-blue);
+  color: var(--white);
+  font-size: 0.75rem;
+  padding: 0.12rem 0.35rem;
+  border-radius: 2px;
+  margin-left: -0.5rem;
+}
+
+/* Interactive Action Buttons */
+.reply-btn, .delete-btn, .edit-btn {
+  background: none;
+  border: none;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: opacity 0.2s ease;
+}
+
+.reply-btn:hover, .edit-btn:hover, .delete-btn:hover {
+  opacity: 0.6;
+}
+
+.reply-btn, .edit-btn { color: var(--moderate-blue); }
+.delete-btn { color: var(--soft-red); }
+
+/* Standard Placement (Desktop) */
+.reply-btn, .action-buttons {
+  margin-left: auto; 
+}
+
+.action-buttons {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.comment-text {
+  line-height: 1.5;
+  color: var(--grayish-blue);
+  word-break: break-word;
+}
+
+.replying-to {
+  color: var(--moderate-blue);
+  font-weight: 500;
+}
+
+/* --- New Input Box (Desktop Layout) --- */
+.add-comment-card {
+  background-color: var(--white);
+  padding: 1.5rem;
+  border-radius: 8px;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.add-comment-card textarea {
+  flex-grow: 1;
+  min-height: 96px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--light-gray);
+  border-radius: 8px;
+  resize: none;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--dark-blue);
+}
+
+.add-comment-card textarea:focus {
+  outline: none;
+  border-color: var(--grayish-blue);
+}
+
+.send-btn {
+  background-color: var(--moderate-blue);
+  color: var(--white);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.send-btn:hover {
+  opacity: 0.65;
+}
+
+/* --- Footer --- */
+.attribution { font-size: 0.6875rem; text-align: center; margin-top: 2rem; }
+.attribution a { color: hsl(228, 45%, 44%); text-decoration: none; }
+.attribution a:hover { text-decoration: underline; }
+
+
+/* ==========================================================================
+   📱 MOBILE & TABLET RESPONSIVE STYLES (Viewports below 650px)
+   ========================================================================== */
+
+@media (max-width: 650px) {
+  
+  /* 1. Comment Card Restructuring */
+  .comment-card {
+    flex-direction: column-reverse; /* Pushes score panel below text content */
+    position: relative;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  /* 2. Vertical thread line moves closer to border to maximize content space */
+  .replies-container {
+    padding-left: 1rem;
+    border-left: 2px solid var(--light-gray);
+  }
+
+  /* 3. Turn Score Badge into a horizontal row at the bottom left */
+  .score-control {
+    flex-direction: row;
+    padding: 0.5rem 0.75rem;
+    gap: 1rem;
+    align-self: flex-start;
+  }
+
+  /* 4. Use Absolute positioning to pin buttons to the bottom right */
+  .reply-btn, .action-buttons {
+    position: absolute;
+    bottom: 1.25rem;
+    right: 1rem;
+    margin-left: 0;
+  }
+
+  /* 5. Readjust top header alignment so it fills horizontal width properly */
+  .comment-header {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+
+  /* 6. Convert "Add Comment" panel into an easy-to-tap grid layout */
+  .add-comment-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two columns for bottom items */
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  /* Textarea expands completely across the top row */
+  .add-comment-card textarea {
+    grid-column: span 2;
+    min-height: 120px;
+  }
+
+  /* Avatar gets anchored to bottom left column */
+  .add-comment-card .avatar {
+    grid-column: 1;
+    align-self: center;
+  }
+
+  /* Submit/Send button anchors to bottom right column */
+  .add-comment-card .send-btn {
+    grid-column: 2;
+    justify-self: end;
+    align-self: center;
+  }
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <title>Frontend Mentor | Interactive comments section</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="comments-container">
+    
+    <article class="comment-card">
+      <div class="score-control">
+        <button class="score-btn" aria-label="Plus">+</button>
+        <span class="score-number">12</span>
+        <button class="score-btn" aria-label="Minus">-</button>
+      </div>
+      <div class="comment-content">
+        <header class="comment-header">
+          <img src="./images/avatars/image-amyrobson.png" alt="amyrobson avatar" class="avatar">
+          <span class="username">amyrobson</span>
+          <span class="created-at">1 month ago</span>
+          <button class="reply-btn"><img src="./images/icon-reply.svg" alt=""> Reply</button>
+        </header>
+        <p class="comment-text">
+          Impressive! Though it seems the drag feature could be improved. But overall it looks incredible. You’ve nailed the design and the responsiveness at various breakpoints works really well.
+        </p>
+      </div>
+    </article>
+
+    <section class="comment-thread">
+      <article class="comment-card">
+        <div class="score-control">
+          <button class="score-btn" aria-label="Plus">+</button>
+          <span class="score-number">5</span>
+          <button class="score-btn" aria-label="Minus">-</button>
+        </div>
+        <div class="comment-content">
+          <header class="comment-header">
+            <img src="./images/avatars/image-maxblagun.png" alt="maxblagun avatar" class="avatar">
+            <span class="username">maxblagun</span>
+            <span class="created-at">2 weeks ago</span>
+            <button class="reply-btn"><img src="./images/icon-reply.svg" alt=""> Reply</button>
+          </header>
+          <p class="comment-text">
+            Woah, your project looks awesome! How long have you been coding for? I’m still new, but think I want to dive into React as well soon. Perhaps you can give me an insight on where I can learn React? Thanks!
+          </p>
+        </div>
+      </article>
+
+      <div class="replies-container">
+        
+        <article class="comment-card">
+          <div class="score-control">
+            <button class="score-btn" aria-label="Plus">+</button>
+            <span class="score-number">4</span>
+            <button class="score-btn" aria-label="Minus">-</button>
+          </div>
+          <div class="comment-content">
+            <header class="comment-header">
+              <img src="./images/avatars/image-ramsesmiron.png" alt="ramsesmiron avatar" class="avatar">
+              <span class="username">ramsesmiron</span>
+              <span class="created-at">1 week ago</span>
+              <button class="reply-btn"><img src="./images/icon-reply.svg" alt=""> Reply</button>
+            </header>
+            <p class="comment-text">
+              <span class="replying-to">@maxblagun</span> If you’re still new, I’d recommend focusing on the fundamentals of HTML, CSS, and JS before considering React. It’s very tempting to jump ahead but lay a solid foundation first.
+            </p>
+          </div>
+        </article>
+
+        <article class="comment-card current-user-comment">
+          <div class="score-control">
+            <button class="score-btn" aria-label="Plus">+</button>
+            <span class="score-number">2</span>
+            <button class="score-btn" aria-label="Minus">-</button>
+          </div>
+          <div class="comment-content">
+            <header class="comment-header">
+              <img src="./images/avatars/image-juliusomo.png" alt="juliosomo avatar" class="avatar">
+              <span class="username">juliosomo</span>
+              <span class="badge-you">you</span>
+              <span class="created-at">2 days ago</span>
+              <div class="action-buttons">
+                <button class="delete-btn"><img src="./images/icon-delete.svg" alt=""> Delete</button>
+                <button class="edit-btn"><img src="./images/icon-edit.svg" alt=""> Edit</button>
+              </div>
+            </header>
+            <p class="comment-text">
+              <span class="replying-to">@ramsesmiron</span> I couldn’t agree more with this. Everything moves so fast and it always seems like everyone knows the newest library/framework. But the fundamentals are what stay constant.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <div class="add-comment-card">
+      <img src="./images/avatars/image-juliusomo.png" alt="juliosomo avatar" class="avatar">
+      <textarea placeholder="Add a comment..." aria-label="Add a comment"></textarea>
+      <button class="send-btn">SEND</button>
+    </div>
+
+  </main>
+  
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank" rel="noopener">Frontend Mentor</a>. 
+    Coded by <a href="https://github.com/shaibuamade-dev">Amade Shaibu</a>.
+  </footer>
+</body>
+</html>
